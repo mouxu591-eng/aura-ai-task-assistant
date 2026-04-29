@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-bg: #0D0D0D;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-accent: #007AFF;
+  --color-gold: #D4AF37;
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  @apply bg-[#0D0D0D] text-[#E5E5E5] antialiased font-sans;
+  min-height: 100vh;
+}
+
+@utility glass {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+}
+
+@utility texture-glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.01);
+}
+
+@utility bubble-glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.2),
+    0 0 20px -5px rgba(255, 255, 255, 0.05);
+}
+
+@utility ai-font {
+  font-family: var(--font-sans);
+  font-style: normal;
+}
+
+@utility zh-readable {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", var(--font-sans);
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+}
+
+@utility glow-border {
+  border: 1px solid rgba(0, 122, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 122, 255, 0.1);
+}
+
+@utility indicator-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #007AFF;
+  box-shadow: 0 0 8px #007AFF;
+  display: inline-block;
+}
+
+/* AI Markdown Styling */
+.markdown-content p {
+  @apply mb-2 last:mb-0;
+}
+.markdown-content ul, .markdown-content ol {
+  @apply my-2 pl-4 space-y-1;
+}
+.markdown-content ul {
+  @apply list-disc;
+}
+.markdown-content ol {
+  @apply list-decimal;
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3 {
+  @apply font-medium text-white/90 mt-4 mb-2 first:mt-0;
+}
+.markdown-content li {
+  @apply opacity-80;
+}
+.markdown-content strong {
+  @apply text-white font-medium;
+}
+
+/* Custom Scrollbar for a more refined Bento feel */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Firefox support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
